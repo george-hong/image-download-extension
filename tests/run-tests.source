@@ -1,0 +1,203 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const projectRoot = path.resolve(__dirname, "..");
+
+class MockElement {
+  constructor({ parent = null, images = [] } = {}) {
+    this.parentElement = parent;
+    this.images = images;
+  }
+
+  querySelectorAll(selector) {
+    assert.equal(selector, "img");
+    return this.images;
+  }
+
+  getAttribute() {
+    return "";
+  }
+}
+
+class MockImage extends MockElement {
+  constructor(url, alt = "", width = 100, height = 80) {
+    super();
+    this.currentSrc = url;
+    this.src = url;
+    this.alt = alt;
+    this.naturalWidth = width;
+    this.naturalHeight = height;
+    this.width = width;
+    this.height = height;
+  }
+}
+
+const contentContext = {
+  Element: MockElement,
+  HTMLImageElement: MockImage,
+  document: { addEventListener() {} },
+  chrome: { runtime: { onMessage: { addListener() {} } } }
+};
+vm.createContext(contentContext);
+vm.runInContext(
+  fs.readFileSync(path.join(projectRoot, "content-script.js"), "utf8"),
+  contentContext
+);
+
+{
+  const first = new MockImage("https://example.com/one.jpg", "第一张");
+  const duplicate = new MockImage("https://example.com/one.jpg", "重复");
+  const second = new MockImage("https://example.com/two.png", "第二张");
+  const parent = new MockElement({ images: [first, duplicate, second] });
+  const target = new MockElement({ parent });
+  const result = contentContext.collectImages(target, 1);
+  assert.equal(result.error, "");
+  assert.equal(
+    JSON.stringify(result.images.map((image) => image.url)),
+    JSON.stringify([
+      "https://example.com/one.jpg",
+      "https://example.com/two.png"
+    ])
+  );
+}
+
+{
+  const image = new MockImage("https://example.com/current.webp", "当前图片");
+  const result = contentContext.collectImages(image, 0);
+  assert.equal(result.images.length, 1);
+  assert.equal(result.images[0].mimeType, "image/webp");
+}
+
+{
+  const target = new MockElement();
+  const result = contentContext.collectImages(target, 2);
+  assert.match(result.error, /不足 2 层父级/);
+}
+
+{
+  const emptyParent = new MockElement();
+  const target = new MockElement({ parent: emptyParent });
+  const result = contentContext.collectImages(target, 1);
+  assert.match(result.error, /没有找到图片/);
+}
+
+let contextMenuClickHandler = null;
+const directDownloadOptions = [];
+let createdPreviewTabs = 0;
+
+const backgroundContext = {
+  URL,
+  chrome: {
+    contextMenus: {
+      removeAll(callback) {
+        callback();
+      },
+      create() {},
+      onClicked: {
+        addListener(listener) {
+          contextMenuClickHandler = listener;
+        }
+      }
+    },
+    storage: {
+      sync: {
+        async get() {
+          return {
+            parentLevel: 1,
+            previewBeforeDownload: false
+          };
+        }
+      }
+    },
+    tabs: {
+      async sendMessage(_tabId, message) {
+        assert.equal(message.parentLevel, 1);
+        return {
+          images: [
+            {
+              url: "https://example.com/direct.jpg",
+              alt: "直接下载",
+              mimeType: "image/jpeg"
+            }
+          ]
+        };
+      },
+      async create() {
+        createdPreviewTabs += 1;
+      }
+    },
+    downloads: {
+      async download(options) {
+        directDownloadOptions.push(options);
+        return 101;
+      }
+    },
+    runtime: {
+      onInstalled: { addListener() {} },
+      onStartup: { addListener() {} },
+      onMessage: { addListener() {} }
+    }
+  }
+};
+vm.createContext(backgroundContext);
+vm.runInContext(
+  fs.readFileSync(path.join(projectRoot, "background.js"), "utf8"),
+  backgroundContext
+);
+
+assert.equal(
+  backgroundContext.buildFilename(
+    {
+      url: "https://example.com/assets/photo.png?size=large",
+      alt: "",
+      mimeType: "image/png"
+    },
+    0
+  ),
+  "图片拾取下载/001-photo.png"
+);
+
+assert.equal(
+  backgroundContext.buildFilename(
+    {
+      url: "data:image/webp;base64,AAAA",
+      alt: "封面:精选/2026",
+      mimeType: "image/webp"
+    },
+    1
+  ),
+  "图片拾取下载/002-封面_精选_2026.webp"
+);
+
+async function testSingleMenuWithPreviewDisabled() {
+  assert.equal(typeof contextMenuClickHandler, "function");
+  await contextMenuClickHandler(
+    {
+      menuItemId: "image-picker",
+      frameId: 0
+    },
+    {
+      id: 9,
+      title: "测试页面",
+      url: "https://example.com"
+    }
+  );
+
+  assert.equal(directDownloadOptions.length, 1);
+  assert.equal(
+    directDownloadOptions[0].filename,
+    "图片拾取下载/001-direct.jpg"
+  );
+  assert.equal(createdPreviewTabs, 0);
+}
+
+testSingleMenuWithPreviewDisabled()
+  .then(() => {
+    console.log("All extension logic tests passed.");
+  })
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });

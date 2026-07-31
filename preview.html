@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>预览图片 · 图片拾取器</title>
+    <link rel="stylesheet" href="preview.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <div>
+          <div class="eyebrow">图片拾取器</div>
+          <h1>选择要下载的图片</h1>
+          <p id="source" class="source"></p>
+        </div>
+        <div class="summary">
+          <strong id="count">0</strong>
+          <span>张待下载</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="notice" class="notice" hidden></section>
+      <section id="grid" class="grid" aria-live="polite"></section>
+      <section id="empty" class="empty" hidden>
+        <div class="empty-icon" aria-hidden="true">◇</div>
+        <h2>没有待下载的图片</h2>
+        <p>返回网页，调整父级层数或换一个元素后重新尝试。</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <button id="remove-all" class="button secondary" type="button">
+          全部移除
+        </button>
+        <button id="download" class="button primary" type="button">
+          下载全部图片
+        </button>
+      </div>
+    </footer>
+
+    <template id="image-card-template">
+      <article class="card">
+        <div class="image-wrap">
+          <img alt="" loading="lazy" />
+          <button class="remove" type="button" aria-label="移除这张图片">
+            移除
+          </button>
+        </div>
+        <div class="meta">
+          <div class="alt"></div>
+          <div class="dimensions"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="preview.js"></script>
+  </body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="图片拾取器 Chrome 扩展的隐私政策。"
+    />
+    <title>隐私政策 · 图片拾取器</title>
+    <style>
+      :root {
+        color: #172033;
+        background: #f5f7fb;
+        font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui,
+          -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        line-height: 1.75;
+      }
+
+      .hero {
+        padding: 76px 24px 92px;
+        color: #fff;
+        background:
+          radial-gradient(circle at 82% 18%, rgb(191 219 254 / 28%), transparent 26%),
+          linear-gradient(135deg, #1d4ed8, #5b21b6);
+      }
+
+      .hero-inner,
+      main {
+        width: min(820px, 100%);
+        margin: 0 auto;
+      }
+
+      .product {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .product-mark {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border: 1px solid rgb(255 255 255 / 35%);
+        border-radius: 8px;
+        background: rgb(255 255 255 / 15%);
+        font-size: 14px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(34px, 7vw, 52px);
+        letter-spacing: -0.04em;
+        line-height: 1.16;
+      }
+
+      .summary {
+        max-width: 620px;
+        margin: 18px 0 0;
+        color: rgb(255 255 255 / 82%);
+        font-size: 16px;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        margin-top: 26px;
+        color: rgb(255 255 255 / 78%);
+        font-size: 13px;
+      }
+
+      main {
+        position: relative;
+        margin-top: -50px;
+        padding: 0 24px 64px;
+      }
+
+      article {
+        padding: clamp(28px, 5vw, 48px);
+        border: 1px solid #e4e9f3;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 20px 60px rgb(30 41 59 / 10%);
+      }
+
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin: 36px 0 11px;
+        color: #18233a;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        line-height: 1.4;
+      }
+
+      h2:first-of-type {
+        margin-top: 0;
+      }
+
+      .number {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 50%;
+        color: #fff;
+        background: #2563eb;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      p {
+        margin: 0;
+        color: #526075;
+        font-size: 15px;
+      }
+
+      ul {
+        margin: 14px 0;
+        padding-left: 22px;
+        color: #526075;
+        font-size: 15px;
+      }
+
+      .notice {
+        margin-top: 36px;
+        padding: 18px 20px;
+        border: 1px solid #bfdbfe;
+        border-radius: 14px;
+        color: #1e3a8a;
+        background: #eff6ff;
+        font-size: 14px;
+      }
+
+      a {
+        color: #1d4ed8;
+        font-weight: 700;
+        text-underline-offset: 3px;
+      }
+
+      footer {
+        margin-top: 34px;
+        color: #8290a5;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      @media (max-width: 560px) {
+        .hero {
+          padding: 52px 20px 76px;
+        }
+
+        main {
+          padding: 0 16px 44px;
+        }
+
+        article {
+          border-radius: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="product">
+          <span class="product-mark" aria-hidden="true">图</span>
+          图片拾取器
+        </div>
+        <h1>隐私政策</h1>
+        <p class="summary">
+          本政策说明图片拾取器如何处理为实现图片查找、预览和下载功能所必需的信息。
+        </p>
+        <div class="meta">
+          <span>生效日期：2026 年 7 月 28 日</span>
+          <span>开发者：George</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <article>
+        <h2><span class="number">1</span>我们处理的信息</h2>
+        <p>
+          当用户主动在网页中右键并选择“拾取图片”时，扩展会在用户指定的父级范围内读取图片元素的信息，包括图片地址、替代文本和尺寸。为展示预览，扩展还会临时处理当前页面的标题和地址。
+        </p>
+
+        <h2><span class="number">2</span>信息的用途</h2>
+        <p>
+          上述信息仅用于实现图片查找、预览、筛选和下载功能。图片下载请求由 Chrome 发往用户选择下载的图片原始地址。
+        </p>
+
+        <h2><span class="number">3</span>本地存储</h2>
+        <p>扩展会使用 Chrome Storage 保存以下设置：</p>
+        <ul>
+          <li>图片查找的父级层数；</li>
+          <li>是否在下载前预览。</li>
+        </ul>
+        <p>
+          预览所需的页面标题、页面地址和图片列表仅临时保存在 Chrome 的会话存储中，并在预览页面读取后删除。
+        </p>
+
+        <h2><span class="number">4</span>不收集、不出售、不共享</h2>
+        <p>
+          我们不会将上述信息发送至开发者服务器，不会出售、出租或与第三方共享用户数据，也不使用广告、分析或跟踪服务。
+        </p>
+
+        <h2><span class="number">5</span>权限说明</h2>
+        <p>
+          扩展请求网页访问权限，仅用于在用户主动触发“拾取图片”功能时查找当前页面中的图片元素；请求下载权限，仅用于创建用户发起的图片下载任务。
+        </p>
+
+        <h2><span class="number">6</span>数据保留与删除</h2>
+        <p>
+          用户可随时在 Chrome 的扩展管理页面移除本扩展，以删除扩展保存的本地设置和会话数据。
+        </p>
+
+        <h2><span class="number">7</span>政策更新</h2>
+        <p>如本隐私政策发生变化，将在此页面更新生效日期和内容。</p>
+
+        <h2><span class="number">8</span>联系我们</h2>
+        <p>
+          如有隐私相关问题，请通过
+          <a href="mailto:a916856595@gmail.com">a916856595@gmail.com</a>
+          联系我们。
+        </p>
+
+        <div class="notice">
+          图片拾取器对用户数据的使用遵守 Chrome Web Store User Data Policy（包括 Limited Use 要求）。
+        </div>
+      </article>
+      <footer>© 2026 George · 图片拾取器</footer>
+    </main>
+  </body>
+</html>

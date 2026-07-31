@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "图片拾取器",
+  "version": "1.0.0",
+  "description": "从右键元素的指定父级中查找图片，预览、筛选并批量下载。",
+  "permissions": ["contextMenus", "downloads", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "icons": {
+    "128": "assets/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "图片拾取器",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "assets/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ]
+}

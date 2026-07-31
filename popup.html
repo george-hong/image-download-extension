@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>图片拾取器</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">图</div>
+        <div>
+          <h1>图片拾取器</h1>
+          <p>右键一个页面元素，筛选后下载图片</p>
+        </div>
+      </div>
+
+      <label for="parent-level">从第几层父级查找</label>
+      <div class="stepper">
+        <button id="decrease" type="button" aria-label="减少一层">−</button>
+        <input
+          id="parent-level"
+          type="number"
+          min="0"
+          max="20"
+          step="1"
+          value="1"
+        />
+        <button id="increase" type="button" aria-label="增加一层">＋</button>
+      </div>
+      <p class="hint">
+        默认 1：在右键元素的直接父元素中查找。设为 0 则只查找当前元素及其内部。
+      </p>
+
+      <div class="preference">
+        <div>
+          <label for="preview-before-download">下载前预览</label>
+          <p>关闭后，右键拾取的图片将直接下载</p>
+        </div>
+        <label class="switch" aria-label="下载前预览">
+          <input id="preview-before-download" type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="status" class="status" role="status">设置会自动保存</div>
+
+      <ol class="guide">
+        <li>在网页中的任意元素上点击右键</li>
+        <li>选择“拾取图片”</li>
+        <li>按上方配置预览筛选或直接下载</li>
+      </ol>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
